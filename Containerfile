@@ -1,5 +1,5 @@
 # --- Build stage ---
-FROM registry.access.redhat.com/ubi9/ubi@sha256:27cd4d7a9fb967d498008b5d1691b4d867d2c391d5e1a55bdfd36c8b3164a83b AS build
+FROM registry.access.redhat.com/ubi9/ubi@sha256:5a8ffcd8a905eca361a27b1e0fb0ce3d0bd764ae07e62f2c1e8e0dba5932339a AS build
 RUN dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm \
  && dnf install -y python3-scons gcc make \
  && dnf clean all
@@ -9,7 +9,7 @@ RUN cd /fsp-code \
  && scons install CFLAGS="-std=gnu17" without-clients=yes without-fspscan=yes prefix=/usr sysconfdir=/etc
 
 # --- Runtime stage ---
-FROM registry.access.redhat.com/ubi9/ubi-micro@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50
+FROM registry.access.redhat.com/ubi9/ubi-micro@sha256:1e9b608b3cc00106edbb51b396c9cc4abd7f390b1bec3dbff769afd14ec12d03
 COPY --from=build /usr/bin/fspd /usr/bin/fspd
 EXPOSE 21/udp
 ENTRYPOINT ["/usr/bin/fspd"]
